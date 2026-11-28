@@ -1,0 +1,6 @@
+[
+  { "file": "1-deals.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-deal.jpg", "path": "#/deal/dualsense-controller-amazon", "viewport": { "width": 1280, "height": 1000 } },
+  { "file": "3-deal-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } },
+  { "file": "4-filtered.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 }, "note": "Gaming category filter active" }
+]

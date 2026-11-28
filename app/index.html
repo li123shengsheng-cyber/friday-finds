@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridayFinds — Real Black Friday Deals, Checked Tonight</title>
+<meta name="description" content="A Black Friday and Cyber Monday deal finder: real deals found and price-checked tonight, each with its store, sale price, usual price and check time.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">FF</span>
+      <div>
+        <h1>FridayFinds</h1>
+        <p class="tagline">Real Black Friday deals, found and price-checked tonight — no inflated “was” prices, no filler.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="controls" aria-label="Find deals">
+    <label class="search">
+      <span class="visually-hidden">Search deals</span>
+      <input id="search" type="search" placeholder="Search a product or store — try “AirPods” or “LEGO”…" autocomplete="off">
+    </label>
+    <div class="filter-row">
+      <div class="chips" id="category-chips" role="group" aria-label="Category"></div>
+      <label class="select-label">Store
+        <select id="store-filter"></select>
+      </label>
+      <label class="select-label">Min. discount
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="select-label">Sort by
+        <select id="sort-select">
+          <option value="discount">Biggest discount</option>
+          <option value="verdict">Best verdict first</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+          <option value="savings">Biggest savings ($)</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <p class="result-line" id="result-line" aria-live="polite"></p>
+  <section class="grid" id="deal-grid" aria-label="Deals"></section>
+
+  <section class="detail" id="deal-detail" hidden></section>
+
+  <section class="how">
+    <h2>How these deals were checked</h2>
+    <p>Every deal on this page was found and price-checked by our researcher on the evening of 28 November 2026 (UTC), reading the price at the store or in a deals source that names the store. Each card shows when its price was checked and where it was read. The “usual price” is the store’s own list price as shown by that source — never a made-up anchor. The verdict badge is our honest read of the discount: a deep cut is 50% off or more, a strong deal 35–49%, a solid deal 25–34%, a modest sale 20–24%. Prices move fast on Black Friday — always confirm at the store before you buy.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>FridayFinds — an independent deal finder built for the make.fun Black Friday bounty. Not affiliated with any store named here. Prices in US dollars.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
