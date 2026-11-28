@@ -132,6 +132,7 @@ function renderDetail(id) {
   const v = verdict(d);
   const others = sameProduct(d);
   const rows = [d, ...others].sort((a, b) => a.price - b.price);
+  const bestPrice = rows.length ? rows[0].price : 0;
   detail.innerHTML = `
     <a class="back" href="#/">← Back to all deals</a>
     <h2>${esc(d.title)}</h2>
@@ -150,8 +151,8 @@ function renderDetail(id) {
       <dt>Buy it</dt><dd><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url)}</a></dd>
     </dl>
     ${others.length ? `<div class="compare"><h3>Same product, other stores</h3>
-      <table><thead><tr><th>Store</th><th>Price</th><th>Usual</th><th>Off</th><th></th></tr></thead><tbody>
-      ${rows.map((x) => `<tr><td>${esc(x.store)}</td><td><b>${money(x.price)}</b></td><td>${money(x.was)}</td><td>−${pctOff(x)}%</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">View ↗</a></td></tr>`).join('')}
+      <table><thead><tr><th>Store</th><th>Price</th><th>Usual</th><th>Off</th><th>Save</th><th></th></tr></thead><tbody>
+      ${rows.map((x) => `<tr${x.price === bestPrice ? ' class="best"' : ''}><td>${esc(x.store)}</td><td><b>${money(x.price)}</b>${x.price === bestPrice ? ' <span class="best-tag">Best price</span>' : ''}</td><td>${money(x.was)}</td><td>−${pctOff(x)}%</td><td>${money(saved(x))}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">View ↗</a></td></tr>`).join('')}
       </tbody></table></div>` : ''}
     <p class="checked">Prices move fast on Black Friday — confirm the price at the store before you buy.</p>`;
   detail.hidden = false;
